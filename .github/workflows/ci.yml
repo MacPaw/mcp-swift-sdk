@@ -23,16 +23,16 @@ jobs:
     name: Test (${{ matrix.os }}, Swift ${{ matrix.swift-version }})
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Setup Swift on Linux
         if: matrix.os == 'ubuntu-latest'
-        uses: vapor/swiftly-action@v0.2
+        uses: vapor/swiftly-action@bedb227456c5f495afbef80baebee17a8a02cef4 # v0.2.1
         with:
           toolchain: ${{ matrix.swift-version }}
       - name: Setup Swift on macOS
         if: matrix.os == 'macos-latest'
-        uses: swift-actions/setup-swift@v2
+        uses: swift-actions/setup-swift@7ca6abe6b3b0e8b5421b88be48feee39cbf52c6a # v2.4.0
         with:
           swift-version: ${{ matrix.swift-version }}
 
@@ -48,15 +48,15 @@ jobs:
     name: MCP Conformance Tests
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Setup Swift
-        uses: swift-actions/setup-swift@v2
+        uses: swift-actions/setup-swift@7ca6abe6b3b0e8b5421b88be48feee39cbf52c6a # v2.4.0
         with:
           swift-version: 6.1.0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '20'
 
@@ -66,7 +66,7 @@ jobs:
           swift build --product mcp-everything-server
 
       - name: Run client conformance tests
-        uses: modelcontextprotocol/conformance@v0.1.11
+        uses: modelcontextprotocol/conformance@bd1a195ab439841b58d90face7c96333d227e098 # v0.1.11
         with:
           mode: client
           command: '.build/debug/mcp-everything-client'
@@ -80,7 +80,7 @@ jobs:
           sleep 3
 
       - name: Run server conformance tests
-        uses: modelcontextprotocol/conformance@v0.1.11
+        uses: modelcontextprotocol/conformance@bd1a195ab439841b58d90face7c96333d227e098 # v0.1.11
         with:
           mode: server
           url: 'http://localhost:3001/mcp'
@@ -106,7 +106,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Install static SDK and build
         env:
           BUILD_FLAGS: ""
